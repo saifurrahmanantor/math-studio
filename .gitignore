@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+dist-preview
+.venv
+__pycache__
+.pytest_cache
+.env
+.env.local
+*.tsbuildinfo

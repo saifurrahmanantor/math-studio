@@ -1,0 +1,84 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/stix-two-text';
+@import 'katex/dist/katex.min.css';
+@import 'tailwindcss';
+
+@source '../';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'STIX Two Text Variable', 'STIX Two Text', Georgia, serif;
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-glass2: var(--glass2);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-onaccent: var(--onaccent);
+  --color-bad: var(--bad);
+  --color-good: var(--good);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #e9f0ea; --ink: #10282b; --soft: #4a6163; --line: rgb(16 40 43 / 0.14);
+  --glass: rgb(255 255 255 / 0.62); --glass2: rgb(255 255 255 / 0.86); --field: rgb(255 255 255 / 0.8);
+  --accent: #b83a1e; --onaccent: #fff; --bad: #b3261e; --good: #00691a;
+  --f1: #a9dcd6; --f2: #ffd3ae; --f3: #cfe6a8; --shine: rgb(255 255 255 / 0.8);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a1c21; --ink: #eaf3f0; --soft: #a3b9b8; --line: rgb(222 244 240 / 0.15);
+  --glass: rgb(200 236 232 / 0.075); --glass2: rgb(22 48 54 / 0.93); --field: rgb(4 16 20 / 0.45);
+  --accent: #ff9a78; --onaccent: #2a0d04; --bad: #ff9d94; --good: #6fd984;
+  --f1: #17606a; --f2: #7a3527; --f3: #2b5836; --shine: rgb(255 255 255 / 0.12);
+}
+
+* { min-width: 0; }
+html { height: 100%; scroll-padding-top: 80px; }
+body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+
+/* Colour fields behind the glass. Static radial gradients: no blur filter, so phones stay smooth. */
+.fields { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60vmax 50vmax at 88% -8%, var(--f1), transparent 70%),
+    radial-gradient(48vmax 44vmax at -8% 62%, var(--f2), transparent 70%),
+    radial-gradient(46vmax 40vmax at 78% 108%, var(--f3), transparent 70%), var(--bg); }
+
+.glass { background: var(--glass); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: inset 0 1px 0 var(--shine), 0 12px 32px -18px rgb(0 20 24 / 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.glass-solid { background: var(--glass2); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.field { width: 100%; min-height: 42px; border-radius: 11px; border: 1px solid var(--line); background: var(--field); color: var(--ink); padding: 8px 12px; font-size: 16px; }
+.field:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+textarea.field { resize: vertical; line-height: 1.45; }
+select.field { appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(-45deg, transparent 50%, var(--soft) 50%); background-size: 6px 6px; background-position: right 18px center, right 12px center; background-repeat: no-repeat; }
+select.field option { color: #10282b; background: #fff; }
+:root[data-theme='dark'] select.field option { color: #eaf3f0; background: #163036; }
+
+input[type='range'] { appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 5px; border-radius: 9px; background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+input[type='range']::-moz-range-track { height: 5px; border-radius: 9px; background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7.5px; border-radius: 50%; background: var(--accent); border: 3px solid var(--glass2); box-shadow: 0 1px 5px rgb(0 0 0 / 0.35); }
+input[type='range']::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--glass2); }
+
+.prose-math p { margin: 0 0 0.7em; max-width: 72ch; }
+.prose-math p:last-child { margin-bottom: 0; }
+.prose-math ul, .prose-math ol { margin: 0 0 0.7em; padding-left: 1.3em; list-style: revert; }
+.prose-math h3 { font-family: var(--font-display); font-size: 1.15em; font-weight: 600; margin: 0.9em 0 0.35em; }
+.prose-math pre { overflow-x: auto; padding: 10px 12px; border-radius: 10px; background: var(--field); font-size: 13px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 3px 0; margin: 0.6em 0; }
+.scroll { overflow-x: auto; scrollbar-width: thin; }
+.no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Plotly chrome */
+.js-plotly-plot .plotly .modebar { background: transparent !important; }
+.js-plotly-plot .plotly .modebar-btn { font-size: 18px !important; padding: 0 5px !important; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
